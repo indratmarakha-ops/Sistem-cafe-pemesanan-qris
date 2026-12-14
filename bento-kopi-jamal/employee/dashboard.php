@@ -1,23 +1,17 @@
 <?php
 require_once __DIR__ . '/../includes/auth_check.php';
-?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard - Bento Kopi Jamal</title>
-    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/dashboard.css">
-</head>
-<body>
-    <main class="kartu">
-        <h1>Dashboard</h1>
-        <p>Halo, <strong><?= htmlspecialchars($_SESSION['name']) ?></strong></p>
-        <p class="keterangan">Role: <?= htmlspecialchars($_SESSION['role']) ?></p>
+require_once __DIR__ . '/../config/koneksi.php';
+require_once __DIR__ . '/../includes/functions.php';
 
-        <form method="post" action="<?= BASE_URL ?>/auth/logout.php">
-            <button type="submit">Logout</button>
-        </form>
-    </main>
-</body>
-</html>
+$kategori = ambil_satu($conn, 'SELECT COUNT(*) AS jumlah FROM categories');
+$produk   = ambil_satu($conn, 'SELECT COUNT(*) AS jumlah FROM products');
+
+$judul = 'Dashboard';
+require __DIR__ . '/../includes/header.php';
+?>
+<p>Halo, <strong><?= e($_SESSION['name']) ?></strong> (<?= e($_SESSION['role']) ?>)</p>
+<div class="ringkasan">
+    <div class="panel">Kategori<b><?= $kategori['jumlah'] ?></b></div>
+    <div class="panel">Produk<b><?= $produk['jumlah'] ?></b></div>
+</div>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
