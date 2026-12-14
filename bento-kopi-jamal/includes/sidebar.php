@@ -4,6 +4,7 @@
     <a href="<?= BASE_URL ?>/employee/dashboard.php">Dashboard</a>
     <a href="<?= BASE_URL ?>/employee/categories/index.php">Kategori</a>
     <a href="<?= BASE_URL ?>/employee/products/index.php">Produk</a>
+    <a href="<?= BASE_URL ?>/employee/tables/index.php">Meja</a>
     <form method="post" action="<?= BASE_URL ?>/auth/logout.php">
         <button type="submit">Logout</button>
     </form>
